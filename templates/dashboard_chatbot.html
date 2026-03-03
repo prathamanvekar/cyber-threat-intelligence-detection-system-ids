@@ -1,0 +1,182 @@
+{% extends 'base.html' %} {% block title %}Security Chatbot - Cyber Threat IDS{%
+endblock %} {% block page_title %}Security Chatbot{% endblock %} {% block
+content %}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card chat-card">
+      <div class="card-header">
+        <h5 class="mb-0">
+          <i class="bi bi-robot"></i> Security Assistant
+          <span class="badge bg-success ms-2">Powered by Llama 3</span>
+        </h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="chat-container" id="chatContainer">
+          <!-- Welcome Message -->
+          <div class="chat-message bot">
+            <div class="message-avatar">
+              <i class="bi bi-robot"></i>
+            </div>
+            <div class="message-content">
+              <p>
+                Hello! I'm your cybersecurity assistant. I can help you with:
+              </p>
+              <ul>
+                <li>Network intrusion detection</li>
+                <li>Attack types (DOS, Probe, R2L, U2R)</li>
+                <li>Mitigation strategies</li>
+                <li>Security best practices</li>
+              </ul>
+              <p>How can I assist you today?</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer">
+        <form id="chatForm">
+          <div class="input-group align-items-end">
+            <textarea
+              class="form-control form-control-lg chat-input"
+              id="chatInput"
+              placeholder="Ask a security question..."
+              autocomplete="off"
+              rows="1"
+            ></textarea>
+            <button
+              class="btn btn-primary btn-lg"
+              type="submit"
+              id="btnSendChat"
+            >
+              <i class="bi bi-send"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-4">
+    <!-- Quick Questions -->
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-lightning"></i> Quick Questions</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-grid gap-2">
+          <button class="btn btn-outline-primary quick-question">
+            What is a DOS attack?
+          </button>
+          <button class="btn btn-outline-primary quick-question">
+            How to detect port scanning?
+          </button>
+          <button class="btn btn-outline-primary quick-question">
+            Best practices for IDS?
+          </button>
+          <button class="btn btn-outline-primary quick-question">
+            How to prevent brute force?
+          </button>
+          <button class="btn btn-outline-primary quick-question">
+            Explain R2L attacks
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Attack Info Cards -->
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-info-circle"></i> Attack Types</h5>
+      </div>
+      <div class="card-body p-0">
+        <div class="accordion" id="attackInfoAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseDoS"
+              >
+                <span class="badge bg-danger me-2">DOS</span> Denial of Service
+              </button>
+            </h2>
+            <div id="collapseDoS" class="accordion-collapse collapse">
+              <div class="accordion-body">
+                <p>
+                  Attacks that overwhelm systems with traffic to make them
+                  unavailable.
+                </p>
+                <small class="text-muted"
+                  >Examples: SYN Flood, Smurf, UDP Flood</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseProbe"
+              >
+                <span class="badge bg-warning me-2">Probe</span> Scanning
+              </button>
+            </h2>
+            <div id="collapseProbe" class="accordion-collapse collapse">
+              <div class="accordion-body">
+                <p>Reconnaissance attacks to gather network information.</p>
+                <small class="text-muted"
+                  >Examples: Port Scan, IP Sweep, Nmap</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseR2L"
+              >
+                <span class="badge bg-info me-2">R2L</span> Remote to Local
+              </button>
+            </h2>
+            <div id="collapseR2L" class="accordion-collapse collapse">
+              <div class="accordion-body">
+                <p>Attacks to gain unauthorized local access remotely.</p>
+                <small class="text-muted"
+                  >Examples: Password guessing, FTP write</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collapseU2R"
+              >
+                <span class="badge bg-dark me-2">U2R</span> User to Root
+              </button>
+            </h2>
+            <div id="collapseU2R" class="accordion-collapse collapse">
+              <div class="accordion-body">
+                <p>Privilege escalation attacks to gain root access.</p>
+                <small class="text-muted"
+                  >Examples: Buffer overflow, Rootkit</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extra_js %}
+<script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+{% endblock %}

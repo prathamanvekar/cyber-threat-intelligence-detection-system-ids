@@ -1,0 +1,27 @@
+{
+  "random_forest": {
+    "accuracy": 0.745874733853797,
+    "f1_score": 0.6992714054531451,
+    "training_time": 5.085476636886597
+  },
+  "xgboost": {
+    "accuracy": 0.7787881476224272,
+    "f1_score": 0.7323875221774975,
+    "training_time": 7.268418788909912
+  },
+  "voting_classifier": {
+    "accuracy": 0.7720457771469127,
+    "f1_score": 0.7234787277809324,
+    "training_time": 17.879515171051025
+  },
+  "isolation_forest": {
+    "accuracy": 0.7986603974449965,
+    "precision": 0.924636493958632,
+    "recall": 0.7036546403802696,
+    "f1_score": 0.7991504048851719,
+    "training_time": 0.5629370212554932
+  },
+  "training_date": "2026-02-24 18:42:28",
+  "training_samples": 125973,
+  "test_samples": 22544
+}

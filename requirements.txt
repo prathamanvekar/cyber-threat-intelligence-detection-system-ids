@@ -1,0 +1,39 @@
+# Flask and Web
+Flask
+flask-socketio
+python-socketio
+python-engineio
+eventlet
+Werkzeug
+
+# Machine Learning
+scikit-learn
+xgboost
+numpy
+pandas
+joblib
+
+# Packet Capture
+scapy
+
+# Database
+# SQLite is built-in
+
+# PDF Generation
+reportlab
+matplotlib
+
+# File Scanning
+yara-python
+
+# Email
+# smtplib is built-in
+
+# AI Chatbot
+groq
+
+# IP Reputation
+requests
+
+# Utilities
+python-dotenv

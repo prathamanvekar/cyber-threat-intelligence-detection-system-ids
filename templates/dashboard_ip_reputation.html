@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}IP Reputation - Cyber Threat IDS{% endblock %}
+{% block page_title %}IP Reputation Checker{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- IP Check -->
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-search"></i> Check IP Reputation</h5>
+            </div>
+            <div class="card-body">
+                <form id="ipCheckForm">
+                    <div class="mb-3">
+                        <label class="form-label">IP Address</label>
+                        <input type="text" class="form-control form-control-lg"
+                               id="ipAddress" placeholder="e.g., 8.8.8.8" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="btnCheckIP">
+                        <i class="bi bi-globe"></i> Check Reputation
+                    </button>
+                </form>
+
+                <hr>
+
+                <h6>Quick Actions</h6>
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-danger" id="btnBlockFromResult" disabled>
+                        <i class="bi bi-slash-circle"></i> Block This IP
+                    </button>
+                    <button class="btn btn-outline-success" id="btnWhitelistFromResult" disabled>
+                        <i class="bi bi-check-circle"></i> Add to Whitelist
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Checks -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clock-history"></i> Recent Checks</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush" id="recentChecks">
+                    <div class="text-center text-muted py-4">
+                        <small>No recent checks</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Panel -->
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-clipboard-data"></i> Reputation Result</h5>
+            </div>
+            <div class="card-body" id="reputationResult">
+                <div class="text-center text-muted py-5">
+                    <i class="bi bi-globe fs-1"></i>
+                    <p class="mt-2">Enter an IP address to check its reputation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ip_reputation.js') }}"></script>
+{% endblock %}

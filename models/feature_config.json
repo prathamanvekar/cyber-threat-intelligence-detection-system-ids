@@ -1,0 +1,69 @@
+{
+  "selected_features": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "logged_in",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "dst_host_srv_count"
+  ],
+  "feature_columns": [
+    "duration",
+    "protocol_type_encoded",
+    "service_encoded",
+    "flag_encoded",
+    "src_bytes",
+    "dst_bytes",
+    "logged_in",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "dst_host_srv_count"
+  ],
+  "categorical_features": [
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "numerical_features": [
+    "duration",
+    "src_bytes",
+    "dst_bytes",
+    "logged_in",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "dst_host_srv_count"
+  ],
+  "class_names": [
+    "DOS",
+    "Normal",
+    "Probe",
+    "R2L",
+    "U2R"
+  ],
+  "class_mapping": {
+    "0": "DOS",
+    "1": "Normal",
+    "2": "Probe",
+    "3": "R2L",
+    "4": "U2R"
+  }
+}

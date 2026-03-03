@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+
+{% block title %}Reports - Cyber Threat IDS{% endblock %}
+{% block page_title %}Report Generator{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <!-- Report Configuration -->
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-gear"></i> Generate Report</h5>
+            </div>
+            <div class="card-body">
+                <form id="reportForm">
+                    <div class="mb-3">
+                        <label class="form-label">Date Range</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <input type="date" class="form-control" id="startDate">
+                                <small class="text-muted">Start Date</small>
+                            </div>
+                            <div class="col-6">
+                                <input type="date" class="form-control" id="endDate">
+                                <small class="text-muted">End Date</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Report Type</label>
+                        <select class="form-select" id="reportType">
+                            <option value="summary">Summary Report</option>
+                            <option value="detailed">Detailed Incident Report</option>
+                            <option value="executive">Executive Report</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Include Sections</label>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secSummary" value="summary" checked>
+                            <label class="form-check-label">Executive Summary</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secDistribution" value="attack_distribution" checked>
+                            <label class="form-check-label">Attack Distribution</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secTimeline" value="timeline" checked>
+                            <label class="form-check-label">Timeline Analysis</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secAttackers" value="top_attackers" checked>
+                            <label class="form-check-label">Top Attackers</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secBlocked" value="blocked_ips" checked>
+                            <label class="form-check-label">Blocked IPs</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input section-check"
+                                   id="secRecommendations" value="recommendations" checked>
+                            <label class="form-check-label">Recommendations</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg w-100" id="btnGenerateReport">
+                        <i class="bi bi-file-earmark-pdf"></i> Generate Report
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Generated Reports -->
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="bi bi-folder2-open"></i> Generated Reports</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Report Name</th>
+                                <th>Type</th>
+                                <th>Period</th>
+                                <th>Generated</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody">
+                            {% for report in reports %}
+                            <tr>
+                                <td>
+                                    <i class="bi bi-file-earmark-pdf text-danger"></i>
+                                    {{ report.report_name }}
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ report.report_type }}</span>
+                                </td>
+                                <td>{{ report.date_from }} - {{ report.date_to }}</td>
+                                <td>{{ report.generated_at }}</td>
+                                <td>
+                                    <a href="/api/reports/download/{{ report.report_name }}"
+                                       class="btn btn-sm btn-primary">
+                                        <i class="bi bi-download"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No reports generated yet</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Generating Modal -->
+<div class="modal fade" id="generatingModal" data-bs-backdrop="static" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body text-center py-5">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Generating...</span>
+                </div>
+                <h5>Generating Report...</h5>
+                <p class="text-muted">This may take a moment</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

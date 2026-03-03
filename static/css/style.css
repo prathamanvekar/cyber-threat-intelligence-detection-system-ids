@@ -1,0 +1,686 @@
+/* ============================================================
+   CYBER THREAT IDS - MAIN STYLESHEET
+   ============================================================ */
+
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --success-color: #2ecc71;
+  --danger-color: #e74c3c;
+  --warning-color: #f39c12;
+  --info-color: #9b59b6;
+  --dark-color: #1a1a2e;
+  --sidebar-width: 260px;
+  --topbar-height: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #f4f6f9;
+  color: #333;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SIDEBAR
+   ============================================================ */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  background: linear-gradient(180deg, var(--dark-color) 0%, #16213e 100%);
+  color: #fff;
+  z-index: 1000;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.sidebar-header i {
+  color: var(--primary-color);
+  margin-right: 8px;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 20px 0;
+}
+
+.sidebar-menu li {
+  margin: 5px 15px;
+}
+
+.sidebar-menu li a {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li.active a {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.sidebar-menu li.active a {
+  background: var(--primary-color);
+}
+
+.sidebar-menu li a i {
+  font-size: 1.2rem;
+  margin-right: 12px;
+  width: 24px;
+  text-align: center;
+}
+
+.sidebar-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: pulse 2s infinite;
+}
+
+.status-dot.online {
+  background-color: var(--success-color);
+}
+
+.status-dot.offline {
+  background-color: #666;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================================
+   MAIN CONTENT
+   ============================================================ */
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+}
+
+.top-bar {
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 100;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+}
+
+.datetime {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.page-content {
+  padding: 30px;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+.card {
+  background: #fff;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background: transparent;
+  border-bottom: 1px solid #eee;
+  padding: 15px 20px;
+  font-weight: 600;
+}
+
+.card-body {
+  padding: 20px;
+}
+
+/* ============================================================
+   STAT CARDS
+   ============================================================ */
+
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card .card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 25px;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.stat-normal {
+  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  color: #fff;
+}
+
+.stat-dos {
+  background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+  color: #fff;
+}
+
+.stat-probe {
+  background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+  color: #fff;
+}
+
+.stat-other {
+  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  color: #fff;
+}
+
+/* ============================================================
+   ALERTS
+   ============================================================ */
+
+.alerts-container {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.alert-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 15px 20px;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.3s ease;
+}
+
+.alert-item:hover {
+  background-color: #f8f9fa;
+}
+
+.alert-item.new {
+  animation: highlightNew 2s ease;
+}
+
+@keyframes highlightNew {
+  0% {
+    background-color: #fff3cd;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.alert-severity {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.alert-severity.dos {
+  background-color: #fde8e8;
+  color: var(--danger-color);
+}
+
+.alert-severity.probe {
+  background-color: #fef3e2;
+  color: var(--warning-color);
+}
+
+.alert-severity.r2l,
+.alert-severity.u2r {
+  background-color: #f3e8fd;
+  color: var(--info-color);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.alert-type {
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.alert-time {
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.alert-details {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.alert-features {
+  margin-top: 8px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.alert-actions {
+  display: flex;
+  gap: 5px;
+  margin-left: 10px;
+}
+
+/* ============================================================
+   CONTROL PANEL
+   ============================================================ */
+
+.control-panel {
+  background: linear-gradient(135deg, var(--secondary-color) 0%, #1a252f 100%);
+  color: #fff;
+}
+
+.control-panel h5 {
+  color: #fff;
+}
+
+.control-panel small {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ============================================================
+   CHAT
+   ============================================================ */
+
+.chat-card {
+  height: calc(100vh - 200px);
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-card .card-header {
+  padding: 14px 16px;
+}
+
+.chat-card .card-footer {
+  padding: 12px;
+  border-top: 1px solid #e9ecef;
+  background: #fff;
+}
+
+.chat-card .card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.chat-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chat-message.user {
+  justify-content: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chat-message.bot .message-avatar {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.chat-message.user .message-avatar {
+  background: var(--secondary-color);
+  color: #fff;
+}
+
+.message-content {
+  background: #f4f6f9;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border-bottom-left-radius: 6px;
+  max-width: 86%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.45;
+}
+
+.chat-message.user .message-content {
+  background: var(--primary-color);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 14px;
+  max-width: 72%;
+}
+
+.message-text {
+  margin: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.message-content p:last-child {
+  margin-bottom: 0;
+}
+
+.message-content ul {
+  margin-bottom: 0;
+  padding-left: 20px;
+}
+
+.message-content pre,
+.message-content code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.chat-input {
+  resize: none;
+  overflow-y: auto;
+  min-height: 48px;
+  max-height: 140px;
+  border-radius: 12px !important;
+}
+
+#btnSendChat {
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 12px !important;
+  margin-left: 8px;
+}
+
+/* ============================================================
+   FILE UPLOAD
+   ============================================================ */
+
+.upload-area {
+  border: 2px dashed #ddd;
+  border-radius: 12px;
+  padding: 40px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: var(--primary-color);
+  background: #f8f9fa;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead th {
+  border-bottom: 2px solid #eee;
+  font-weight: 600;
+  color: var(--secondary-color);
+  padding: 12px;
+}
+
+.table tbody td {
+  padding: 12px;
+  vertical-align: middle;
+}
+
+/* ============================================================
+   REPUTATION SCORE
+   ============================================================ */
+
+.reputation-score {
+  text-align: center;
+  padding: 30px;
+}
+
+.score-circle {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.score-circle.low {
+  background: linear-gradient(135deg, var(--success-color), #27ae60);
+}
+
+.score-circle.medium {
+  background: linear-gradient(135deg, var(--warning-color), #d68910);
+}
+
+.score-circle.high {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+}
+
+.score-circle.critical {
+  background: linear-gradient(135deg, var(--danger-color), #c0392b);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 992px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.show {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+
+.badge-dos {
+  background-color: var(--danger-color);
+}
+.badge-probe {
+  background-color: var(--warning-color);
+}
+.badge-r2l {
+  background-color: var(--info-color);
+}
+.badge-u2r {
+  background-color: #34495e;
+}
+.badge-normal {
+  background-color: var(--success-color);
+}
+
+.text-dos {
+  color: var(--danger-color);
+}
+.text-probe {
+  color: var(--warning-color);
+}
+.text-r2l {
+  color: var(--info-color);
+}
+.text-u2r {
+  color: #34495e;
+}
+.text-normal {
+  color: var(--success-color);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999;
+}
+
+/* Toast customization */
+.toast {
+  border: none;
+  border-radius: 10px;
+}
+
+/* Loading spinner */
+.loading-spinner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
